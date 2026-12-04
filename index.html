@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Sets the character encoding -->
+  <meta charset="UTF-8">
+
+  <!-- Helps the page display correctly on different screen sizes -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Sets the browser tab title -->
+  <title>Talk to Your Own Enos</title>
+
+  <!-- Connects the CSS file -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Connects the JavaScript file -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Main app container -->
+  <main class="game-screen">
+    <!-- Top header bar -->
+    <header class="top-bar">
+      <h1>Talk to Your Own Enos</h1>
+    </header>
+
+    <!-- Main area: Left (Meter) -> Center (Enos) -> Right (Feelings + Vent Box) -->
+    <section class="play-area">
+      <!-- 1. LEFT SIDE: Vertical Resilience Meter & Vent Counter -->
+      <div class="meter-area">
+        <p class="meter-label">Resilience</p>
+        <div class="meter-frame">
+          <div class="meter-fill" id="resilienceFill" style="height: 50%;"></div>
+        </div>
+        <p class="meter-score"><span id="resilienceValue">50</span>%</p>
+        <p class="vent-count-text">Vents: <span id="ventCountValue">0</span></p>
+      </div>
+
+      <!-- 2. CENTER: Enos the Dino and his mood -->
+      <div class="dino-area">
+        <p class="mood-text">Mood: <span id="moodDisplay">Listening</span></p>
+        <div class="dino-character" id="dinoCharacter">
+          <span class="dino-emoji">🦖</span>
+          <p class="dino-speech" id="dinoSpeech">"Pick a feeling or type what's on your mind!"</p>
+        </div>
+      </div>
+
+      <!-- 3. RIGHT SIDE: Feeling Buttons + Venting Text Box -->
+      <div class="vent-area">
+        <!-- Quick feeling buttons on top -->
+        <p class="vent-label">How are you feeling?</p>
+        <div class="feeling-buttons">
+          <button type="button" class="feeling-btn" id="btn-Happy" onclick="selectFeeling('Happy')">😊 Happy</button>
+          <button type="button" class="feeling-btn" id="btn-Sad" onclick="selectFeeling('Sad')">😔 Sad</button>
+          <button type="button" class="feeling-btn" id="btn-Stressed" onclick="selectFeeling('Stressed')">😰 Stressed</button>
+          <button type="button" class="feeling-btn" id="btn-Mad" onclick="selectFeeling('Mad')">😡 Mad</button>
+        </div>
+
+        <!-- Text box underneath where users can add more details -->
+        <label for="ventInput" class="vent-label">What's on your mind?</label>
+        <textarea
+          id="ventInput"
+          class="vent-box"
+          rows="4"
+          placeholder="Add to your feeling here... Enos is listening."
+        ></textarea>
+        <button type="button" class="action-btn" onclick="ventToEnos()">💬 Vent to Enos</button>
+      </div>
+    </section>
+
+    <!-- Bottom area for Enos's Quote, Supportive Reply & Self-Care Prompt -->
+    <footer class="event-log-box">
+      <div id="eventLog">
+        <p class="reply-line">Welcome! Pick a feeling above or type whatever is on your mind.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Hidden 100% Milestone Pop-Up Overlay Card -->
+  <div id="endModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <h2 id="modalTitle">🎉 100% Resilient!</h2>
+      <p id="modalMessage" class="modal-main-text"></p>
+      <p id="modalRealLife" class="modal-real-life"></p>
+      <button type="button" class="restart-btn" onclick="restartGame()">🔄 Keep Talking</button>
+    </div>
+  </div>
+</body>
+</html>
